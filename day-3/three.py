@@ -14,7 +14,8 @@ txt.pop(-1)
 for i in range(len(txt)):
     if (max(txt[i]) == txt[i][-1]):
         max_at_end = max(txt[i])
-        new_text = re.sub(max(txt[i]),"",txt[i])
+        location = txt[i].find(str(max_at_end))
+        new_text = txt[i][:location] + txt[i][location+1:]
         new_maxi = max(new_text)
         maximum_1+=int(new_maxi+max_at_end)
     
